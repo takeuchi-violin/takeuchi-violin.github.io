@@ -14,7 +14,8 @@ input,select,textarea{font:inherit;color:#1F1A14;background:#FFFFFF;border:1px s
 input:focus,select:focus,textarea:focus{outline:2px solid #7A2E2E;outline-offset:1px}
 @media (max-width:760px){.hero-grid{grid-template-columns:1fr !important}.ev-row{grid-template-columns:1fr !important;gap:6px !important}.two{grid-template-columns:1fr !important}.name{font-size:52px !important}}
 [id^="ev-"]:target{background:#F6ECE9}
-.is-past{opacity:0.45}
+.is-past:not(.ev-row),.ev-row.is-past>p{opacity:0.45}
+.ev-photos{grid-column:1/-1;min-width:0}
 .past-tag{display:none}
 .is-past .past-tag{display:inline-block}
 
@@ -32,6 +33,7 @@ button:disabled{opacity:0.35;cursor:default}
 <nav style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;font-size:14px;letter-spacing:0.1em">
 <a href="#home" style="color:#1F1A14;text-decoration:none">ホーム</a>
 <a href="#schedule" style="color:#1F1A14;text-decoration:none">スケジュール</a>
+<a href="photos.html" id="nav-photos" hidden style="color:#1F1A14;text-decoration:none">写真</a>
 <a href="#profile" style="color:#1F1A14;text-decoration:none">プロフィール</a>
 <a href="#request" style="color:#1F1A14;text-decoration:none">依頼演奏</a>
 <a href="#flyer" style="color:#7A2E2E;border:1px solid #7A2E2E;padding:7px 18px;border-radius:999px;text-decoration:none;font-weight:700">チラシを見る</a>
@@ -157,6 +159,8 @@ button:disabled{opacity:0.35;cursor:default}
 <a href="https://www.facebook.com/akihito.takeuchi.712">Facebook</a>
 </footer>
 </div>
+<script src="photos.js"></script>
+<script src="photo-view.js"></script>
 <script>
 (function(){
 const U = {
@@ -211,6 +215,10 @@ document.getElementById('next-body').innerHTML = nx ?
  '<a href="#ev-'+nx.key+'" style="color:#7A2E2E;font-size:14px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">詳しく見る ↓</a>'
  : '<p style="margin:0;font-size:17px;flex:1 1 360px">次のライブは準備中です。決まりしだいお知らせします。</p>';
 // full list
+var PV=window.PhotoView||{list:[],on:function(){return [];}};
+if(PV.list.length) document.getElementById('nav-photos').hidden=false;
+var p2=function(n){return (n<10?'0':'')+n;};
+var photosOf=function(e){var iso=e.y+'-'+p2(e.m)+'-'+p2(e.d), ps=PV.on(iso); return ps.length?'<div class="ev-photos">'+PV.grid(ps)+'<a href="photos.html#d-'+iso+'" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-decoration:none">写真のページで見る →</a></div>':'';};
 var html='', cur='';
 evs.forEach(function(e){
  var lab=e.y+'年 '+e.m+'月';
@@ -218,7 +226,7 @@ evs.forEach(function(e){
  html+='<div id="ev-'+e.key+'" class="ev-row'+(e.past?' is-past':'')+'" style="display:grid;grid-template-columns:120px 280px minmax(0,1fr) 140px;gap:24px;padding:20px 12px;border-bottom:1px solid #ECE8E2;align-items:baseline;scroll-margin-top:24px;border-radius:6px">'+
   '<p style="margin:0;font-family:\'Zen Old Mincho\',serif;font-size:24px;font-weight:700">'+esc(e.dl)+' <span style="font-size:14px;color:#6B6258">'+esc(e.w)+'</span><br><span class="past-tag" style="font-family:\'Noto Sans JP\',sans-serif;font-size:12px;font-weight:700;color:#1F1A14;border:1px solid #1F1A14;border-radius:4px;padding:0 6px">終了</span></p>'+
   '<p style="margin:0;font-weight:700"><a href="'+esc(e.link)+'" target="_blank" rel="noopener" style="color:#1F1A14;text-decoration:underline;text-decoration-color:#C99A9A;text-underline-offset:4px">'+esc(e.place)+'</a> <span style="font-weight:400;font-size:12px;color:#7A2E2E;white-space:nowrap">'+e.label+'</span><br><span style="font-weight:400;font-size:14px;color:#6B6258">'+esc(e.time||'開始時間未定')+'</span></p>'+
-  '<p style="margin:0;font-size:15px">'+esc(e.note)+'</p><p style="margin:0;font-size:14px;color:#7A2E2E;text-align:right">'+esc(e.fee)+'</p></div>';
+  '<p style="margin:0;font-size:15px">'+esc(e.note)+'</p><p style="margin:0;font-size:14px;color:#7A2E2E;text-align:right">'+esc(e.fee)+'</p>'+photosOf(e)+'</div>';
 });
 if(cur) html+='</div>';
 document.getElementById('all-list').innerHTML=html;

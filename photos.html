@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ライブの写真｜竹内章人</title>
+<meta name="description" content="ヴァイオリン弾き 竹内章人のライブ写真。日付順にご覧いただけます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#1F1A14;font-family:'Noto Sans JP',sans-serif;line-height:1.8}
+.w{max-width:1200px;margin:0 auto;padding:24px 32px;box-sizing:border-box}
+h1,h2,h3,.logo{font-family:'Zen Old Mincho',serif;font-weight:700}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.logo{font-size:20px;color:#1F1A14;text-decoration:none;letter-spacing:.08em}
+.pill{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 22px;border:1px solid #7A2E2E;border-radius:999px;background:#FFFFFF;color:#7A2E2E;text-decoration:none;font:700 14px 'Noto Sans JP',sans-serif;cursor:pointer}
+.en{margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#7A2E2E}
+h1{margin:0;font-size:44px;line-height:1.3}
+.top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;padding-top:48px;padding-bottom:40px}
+h2{margin:0 0 24px;font-size:24px;color:#7A2E2E;border-bottom:1px solid #E6E1D9;padding-bottom:10px}
+.day{margin-bottom:48px;scroll-margin-top:24px}
+h3{margin:0;font-size:24px;line-height:1.5}
+.day p{margin:0 0 16px;font-size:15px;color:#6B6258}
+@media (max-width:760px){.w{padding-left:20px;padding-right:20px}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header class="w"><a class="logo" href="./">竹内章人</a><a class="pill" href="./">ホームに戻る</a></header>
+<main>
+<div class="w top"><div><p class="en">Photos</p><h1>ライブの写真</h1></div><button type="button" class="pill" id="order"></button></div>
+<div class="w" id="list"></div>
+</main>
+<script src="photos.js"></script>
+<script src="photo-view.js"></script>
+<script>
+(function(){
+var V=PhotoView, newest=true, box=document.getElementById('list'), btn=document.getElementById('order');
+var days=V.list.map(function(p){return p.date;}).filter(function(d,i,a){return a.indexOf(d)===i;}).sort();
+function draw(){
+ btn.textContent=newest?'古い順に並べかえる':'新しい順に並べかえる'; btn.hidden=days.length<2; btn.style.display=btn.hidden?'none':'';
+ if(!days.length){box.innerHTML='<p>写真は準備中です。</p>';return;}
+ var cur='', h='';
+ (newest?days.slice().reverse():days).forEach(function(d){
+  var a=d.split('-').map(Number), m=a[0]+'年 '+a[1]+'月', ps=V.on(d);
+  var info=ps.filter(function(p){return p.place||p.title;})[0]||{};
+  if(m!==cur){cur=m;h+='<h2>'+m+'</h2>';}
+  h+='<section class="day" id="d-'+d+'"><h3>'+a[1]+'.'+a[2]+' '+'日月火水木金土'[new Date(a[0],a[1]-1,a[2]).getDay()]+(info.place?'　'+V.esc(info.place):'')+'</h3><p>'+V.esc(info.title||'')+'</p>'+V.grid(ps)+'</section>';
+ });
+ box.innerHTML=h;
+}
+btn.onclick=function(){newest=!newest;draw();};
+draw();
+if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
+})();
+</script>
+</body>
+</html>
