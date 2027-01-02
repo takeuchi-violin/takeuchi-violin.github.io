@@ -159,8 +159,10 @@ button:disabled{opacity:0.35;cursor:default}
 <a href="https://www.facebook.com/akihito.takeuchi.712">Facebook</a>
 </footer>
 </div>
-<script src="photos.js"></script>
-<script src="photo-view.js"></script>
+<script>
+// 写真を足した直後でも古い一覧が残らないよう、1分ごとに読み込み直す
+['photos.js','photo-view.js'].forEach(function(f){document.write('<script src="'+f+'?t='+Math.floor(Date.now()/60000)+'"><\/script>');});
+</script>
 <script>
 (function(){
 const U = {

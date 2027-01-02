@@ -30,8 +30,10 @@ h3{margin:0;font-size:24px;line-height:1.5}
 <div class="w top"><div><p class="en">Photos</p><h1>ライブの写真</h1></div><button type="button" class="pill" id="order"></button></div>
 <div class="w" id="list"></div>
 </main>
-<script src="photos.js"></script>
-<script src="photo-view.js"></script>
+<script>
+// 写真を足した直後でも古い一覧が残らないよう、1分ごとに読み込み直す
+['photos.js','photo-view.js'].forEach(function(f){document.write('<script src="'+f+'?t='+Math.floor(Date.now()/60000)+'"><\/script>');});
+</script>
 <script>
 (function(){
 var V=PhotoView, newest=true, box=document.getElementById('list'), btn=document.getElementById('order');
