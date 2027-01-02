@@ -3,6 +3,7 @@
   確認だけ: python3 tools/add_photo.py auto 写真1.jpg 写真2.jpg --check
   追加する: python3 tools/add_photo.py auto 写真1.jpg 写真2.jpg
   日付指定: python3 tools/add_photo.py 2027-1-11 写真1.jpg [--place 会場] [--title 内容] [--caption 説明] [--url 公式ページ]
+  日付なし: python3 tools/add_photo.py none 写真1.jpg --title 名前   （「そのほかの写真」に名前ごとにまとまる）
 午前4時より前の写真は、前の晩のライブとみなす。撮影日時のない写真が混ざるときは、何も追加せずに止まる。
 会場と内容は、index.html の EVENTS に同じ日の公演があれば自動で入る。
 撮影場所などの埋め込み情報は消し、向きを直して縮小する。HEIC は pillow-heif が必要。"""
@@ -36,8 +37,11 @@ ap.add_argument('--check', action='store_true')
 for o in ('place', 'title', 'caption', 'url'): ap.add_argument('--' + o, default='')
 a = ap.parse_args()
 
+if a.date == 'none' and not a.title: sys.exit('日付のない写真には --title が必要です。')
 plan, unknown = [], False
 for f in a.files:
+    if a.date == 'none':
+        print(f'{Path(f).name}: 日付なし → そのほかの写真「{a.title}」'); plan.append(('', datetime.datetime.min, f, ('', ''))); continue
     if a.date == 'auto':
         t = taken(f)
         if not t:
@@ -60,7 +64,8 @@ for date, _, f, ev in plan:
     n = max([int(re.search(r'-(\d+)\.jpg$', p['file'])[1]) for p in photos if p['date'] == date], default=0) + 1
     im = ImageOps.exif_transpose(Image.open(f)).convert('RGB')
     clean = Image.new('RGB', im.size); clean.paste(im)
-    item = {'date': date, 'file': f'photos/{date}-{n:02}.jpg', 'thumb': f'photos/{date}-{n:02}-s.jpg',
+    name = f"photos/{date or 'other'}-{n:02}"
+    item = {'date': date, 'file': name + '.jpg', 'thumb': name + '-s.jpg',
             'place': a.place or ev[0], 'title': a.title or ev[1], 'caption': a.caption}
     if a.url: item['url'] = a.url
     for key, size, q in (('file', 1600, 85), ('thumb', 600, 80)):

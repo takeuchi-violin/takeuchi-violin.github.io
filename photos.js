@@ -84,5 +84,29 @@ window.PHOTOS = [
   "title": "アントニオバンドスペシャルコンサート2026",
   "caption": "",
   "url": "https://www.suntory.co.jp/suntoryhall/schedule/detail/20260913_S_2.html"
+ },
+ {
+  "date": "",
+  "file": "photos/other-01.jpg",
+  "thumb": "photos/other-01-s.jpg",
+  "place": "",
+  "title": "アコーディオン 小川正浩さんと",
+  "caption": ""
+ },
+ {
+  "date": "",
+  "file": "photos/other-02.jpg",
+  "thumb": "photos/other-02-s.jpg",
+  "place": "",
+  "title": "アコーディオン 小川正浩さんと",
+  "caption": ""
+ },
+ {
+  "date": "",
+  "file": "photos/other-03.jpg",
+  "thumb": "photos/other-03-s.jpg",
+  "place": "",
+  "title": "アコーディオン 小川正浩さんと",
+  "caption": ""
  }
 ];

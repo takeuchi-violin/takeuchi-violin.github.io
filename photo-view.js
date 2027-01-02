@@ -20,7 +20,7 @@ function show(){
  var p=set[at], d=p.date.split('-');
  dlg.querySelector('img').src=p.file;
  dlg.querySelector('img').alt=p.caption||p.title||'ライブの写真';
- dlg.querySelector('p').textContent=[+d[0]+'年'+(+d[1])+'月'+(+d[2])+'日',p.place,p.caption||p.title].filter(Boolean).join('　');
+ dlg.querySelector('p').textContent=[p.date?+d[0]+'年'+(+d[1])+'月'+(+d[2])+'日':'',p.place,p.caption||p.title].filter(Boolean).join('　');
  dlg.querySelector('.p').disabled=at===0; dlg.querySelector('.n').disabled=at===set.length-1;
 }
 function move(n){ if(at+n>=0&&at+n<set.length){at+=n;show();} }
@@ -34,7 +34,7 @@ function open(file){
   dlg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
  }
  var hit=list.filter(function(p){return p.file===file;})[0]; if(!hit) return;
- set=list.filter(function(p){return p.date===hit.date;}); at=set.indexOf(hit); show(); dlg.showModal();
+ set=list.filter(function(p){return p.date===hit.date&&(p.date||p.title===hit.title);}); at=set.indexOf(hit); show(); dlg.showModal();
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ph-btn'); if(b) open(b.getAttribute('data-file'));});
 window.PhotoView={
