@@ -41,6 +41,7 @@ var uniq=function(d,i,a){return d&&a.indexOf(d)===i;};
 var days=V.list.map(function(p){return p.date;}).filter(uniq).sort();
 // 日付のない写真は、名前ごとにまとめていちばん下に出す
 var other=V.list.filter(function(p){return !p.date;});
+var home='<div style="margin-top:16px;text-align:right"><a class="pill" href="./">ホームに戻る</a></div>';
 function draw(){
  btn.textContent=newest?'古い順に並べかえる':'新しい順に並べかえる'; btn.hidden=days.length<2; btn.style.display=btn.hidden?'none':'';
  if(!V.list.length){box.innerHTML='<p>写真は準備中です。</p>';return;}
@@ -49,9 +50,9 @@ function draw(){
   var a=d.split('-').map(Number), m=a[0]+'年 '+a[1]+'月', ps=V.on(d);
   var info=ps.filter(function(p){return p.place||p.title;})[0]||{};
   if(m!==cur){cur=m;h+='<h2>'+m+'</h2>';}
-  h+='<section class="day" id="d-'+d+'"><h3>'+a[1]+'.'+a[2]+' '+'日月火水木金土'[new Date(a[0],a[1]-1,a[2]).getDay()]+(info.place?'　'+V.esc(info.place):'')+'</h3><p>'+V.esc(info.title||'')+(info.url?'<br><a href="'+V.esc(info.url)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;color:#7A2E2E">公演の公式ページ ↗</a>':'')+'</p>'+V.grid(ps)+'</section>';
+  h+='<section class="day" id="d-'+d+'"><h3>'+a[1]+'.'+a[2]+' '+'日月火水木金土'[new Date(a[0],a[1]-1,a[2]).getDay()]+(info.place?'　'+V.esc(info.place):'')+'</h3><p>'+V.esc(info.title||'')+(info.url?'<br><a href="'+V.esc(info.url)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;color:#7A2E2E">公演の公式ページ ↗</a>':'')+'</p>'+V.grid(ps)+home+'</section>';
  });
- if(other.length) h+='<h2>そのほかの写真</h2>'+other.map(function(p){return p.title;}).filter(uniq).map(function(t){return '<section class="day"><h3 style="margin-bottom:16px">'+V.esc(t)+'</h3>'+V.grid(other.filter(function(p){return p.title===t;}))+'</section>';}).join('');
+ if(other.length) h+='<h2>そのほかの写真</h2>'+other.map(function(p){return p.title;}).filter(uniq).map(function(t){return '<section class="day"><h3 style="margin-bottom:16px">'+V.esc(t)+'</h3>'+V.grid(other.filter(function(p){return p.title===t;}))+home+'</section>';}).join('');
  box.innerHTML=h;
 }
 btn.onclick=function(){newest=!newest;draw();};
