@@ -5,7 +5,7 @@ var list=(window.PHOTOS||[]).slice();
 var css=document.createElement('style');
 css.textContent='.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}'+
 '.ph-btn{padding:0;border:0;background:#ECE8E2;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;display:block;width:100%}'+
-'.ph-btn img{width:100%;height:100%;object-fit:cover;display:block}'+
+'.ph-btn img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}'+
 '.ph-btn:focus-visible,.ph-dlg button:focus-visible{outline:3px solid #7A2E2E;outline-offset:2px}'+
 '.ph-dlg{border:0;padding:0;background:#1F1A14;color:#FFFFFF;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none}'+
 '.ph-in{height:100%;display:flex;flex-direction:column;box-sizing:border-box;padding:12px;gap:12px}'+

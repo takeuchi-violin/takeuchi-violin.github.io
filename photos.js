@@ -1,2 +1,43 @@
 // 写真の一覧。tools/add_photo.py が書き足します（date は 年-月-日、必ず引用符つき）。
-window.PHOTOS = [];
+window.PHOTOS = [
+ {
+  "date": "2026-09-13",
+  "file": "photos/2026-09-13-01.jpg",
+  "thumb": "photos/2026-09-13-01-s.jpg",
+  "place": "サントリーホール",
+  "title": "ライブ",
+  "caption": ""
+ },
+ {
+  "date": "2026-09-13",
+  "file": "photos/2026-09-13-02.jpg",
+  "thumb": "photos/2026-09-13-02-s.jpg",
+  "place": "サントリーホール",
+  "title": "ライブ",
+  "caption": ""
+ },
+ {
+  "date": "2026-09-13",
+  "file": "photos/2026-09-13-03.jpg",
+  "thumb": "photos/2026-09-13-03-s.jpg",
+  "place": "サントリーホール",
+  "title": "ライブ",
+  "caption": ""
+ },
+ {
+  "date": "2026-09-13",
+  "file": "photos/2026-09-13-04.jpg",
+  "thumb": "photos/2026-09-13-04-s.jpg",
+  "place": "サントリーホール",
+  "title": "ライブ",
+  "caption": ""
+ },
+ {
+  "date": "2026-09-13",
+  "file": "photos/2026-09-13-05.jpg",
+  "thumb": "photos/2026-09-13-05-s.jpg",
+  "place": "サントリーホール",
+  "title": "ライブ",
+  "caption": ""
+ }
+];
