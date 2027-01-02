@@ -4,40 +4,45 @@ window.PHOTOS = [
   "date": "2026-09-13",
   "file": "photos/2026-09-13-01.jpg",
   "thumb": "photos/2026-09-13-01-s.jpg",
-  "place": "サントリーホール",
-  "title": "ライブ",
-  "caption": ""
+  "place": "サントリーホール ブルーローズ",
+  "title": "アントニオバンドスペシャルコンサート2026",
+  "caption": "",
+  "url": "https://www.suntory.co.jp/suntoryhall/schedule/detail/20260913_S_2.html"
  },
  {
   "date": "2026-09-13",
   "file": "photos/2026-09-13-02.jpg",
   "thumb": "photos/2026-09-13-02-s.jpg",
-  "place": "サントリーホール",
-  "title": "ライブ",
-  "caption": ""
+  "place": "サントリーホール ブルーローズ",
+  "title": "アントニオバンドスペシャルコンサート2026",
+  "caption": "",
+  "url": "https://www.suntory.co.jp/suntoryhall/schedule/detail/20260913_S_2.html"
  },
  {
   "date": "2026-09-13",
   "file": "photos/2026-09-13-03.jpg",
   "thumb": "photos/2026-09-13-03-s.jpg",
-  "place": "サントリーホール",
-  "title": "ライブ",
-  "caption": ""
+  "place": "サントリーホール ブルーローズ",
+  "title": "アントニオバンドスペシャルコンサート2026",
+  "caption": "",
+  "url": "https://www.suntory.co.jp/suntoryhall/schedule/detail/20260913_S_2.html"
  },
  {
   "date": "2026-09-13",
   "file": "photos/2026-09-13-04.jpg",
   "thumb": "photos/2026-09-13-04-s.jpg",
-  "place": "サントリーホール",
-  "title": "ライブ",
-  "caption": ""
+  "place": "サントリーホール ブルーローズ",
+  "title": "アントニオバンドスペシャルコンサート2026",
+  "caption": "",
+  "url": "https://www.suntory.co.jp/suntoryhall/schedule/detail/20260913_S_2.html"
  },
  {
   "date": "2026-09-13",
   "file": "photos/2026-09-13-05.jpg",
   "thumb": "photos/2026-09-13-05-s.jpg",
-  "place": "サントリーホール",
-  "title": "ライブ",
-  "caption": ""
+  "place": "サントリーホール ブルーローズ",
+  "title": "アントニオバンドスペシャルコンサート2026",
+  "caption": "",
+  "url": "https://www.suntory.co.jp/suntoryhall/schedule/detail/20260913_S_2.html"
  }
 ];

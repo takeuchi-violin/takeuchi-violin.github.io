@@ -2,7 +2,7 @@
 """写真をホームページに追加する。日付は写真の撮影日時から決める。
   確認だけ: python3 tools/add_photo.py auto 写真1.jpg 写真2.jpg --check
   追加する: python3 tools/add_photo.py auto 写真1.jpg 写真2.jpg
-  日付指定: python3 tools/add_photo.py 2027-1-11 写真1.jpg [--place 会場] [--title 内容] [--caption 説明]
+  日付指定: python3 tools/add_photo.py 2027-1-11 写真1.jpg [--place 会場] [--title 内容] [--caption 説明] [--url 公式ページ]
 午前4時より前の写真は、前の晩のライブとみなす。撮影日時のない写真が混ざるときは、何も追加せずに止まる。
 会場と内容は、index.html の EVENTS に同じ日の公演があれば自動で入る。
 撮影場所などの埋め込み情報は消し、向きを直して縮小する。HEIC は pillow-heif が必要。"""
@@ -33,7 +33,7 @@ def event(d):
 ap = argparse.ArgumentParser()
 ap.add_argument('date'); ap.add_argument('files', nargs='+')
 ap.add_argument('--check', action='store_true')
-for o in ('place', 'title', 'caption'): ap.add_argument('--' + o, default='')
+for o in ('place', 'title', 'caption', 'url'): ap.add_argument('--' + o, default='')
 a = ap.parse_args()
 
 plan, unknown = [], False
@@ -62,6 +62,7 @@ for date, _, f, ev in plan:
     clean = Image.new('RGB', im.size); clean.paste(im)
     item = {'date': date, 'file': f'photos/{date}-{n:02}.jpg', 'thumb': f'photos/{date}-{n:02}-s.jpg',
             'place': a.place or ev[0], 'title': a.title or ev[1], 'caption': a.caption}
+    if a.url: item['url'] = a.url
     for key, size, q in (('file', 1600, 85), ('thumb', 600, 80)):
         c = clean.copy(); c.thumbnail((size, size), Image.LANCZOS)
         c.save(root/item[key], quality=q, optimize=True, progressive=True)

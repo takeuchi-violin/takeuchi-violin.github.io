@@ -44,7 +44,7 @@ function draw(){
   var a=d.split('-').map(Number), m=a[0]+'年 '+a[1]+'月', ps=V.on(d);
   var info=ps.filter(function(p){return p.place||p.title;})[0]||{};
   if(m!==cur){cur=m;h+='<h2>'+m+'</h2>';}
-  h+='<section class="day" id="d-'+d+'"><h3>'+a[1]+'.'+a[2]+' '+'日月火水木金土'[new Date(a[0],a[1]-1,a[2]).getDay()]+(info.place?'　'+V.esc(info.place):'')+'</h3><p>'+V.esc(info.title||'')+'</p>'+V.grid(ps)+'</section>';
+  h+='<section class="day" id="d-'+d+'"><h3>'+a[1]+'.'+a[2]+' '+'日月火水木金土'[new Date(a[0],a[1]-1,a[2]).getDay()]+(info.place?'　'+V.esc(info.place):'')+'</h3><p>'+V.esc(info.title||'')+(info.url?'<br><a href="'+V.esc(info.url)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;color:#7A2E2E">公演の公式ページ ↗</a>':'')+'</p>'+V.grid(ps)+'</section>';
  });
  box.innerHTML=h;
 }
